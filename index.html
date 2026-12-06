@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lorlands | Find your place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar">
+  <div class="navbar-top">
+    <nav class="nav-links">
+      <a href="#" class="nav-link active" data-page="home">Home</a>
+      <a href="#" class="nav-link" data-page="properties">Properties</a>
+      <a href="#" class="nav-link" data-page="favourites">Favourites <span class="fav-count" id="favCount">0</span></a>
+      <a href="#" class="nav-link admin-only hidden" data-page="admin">Admin panel</a>
+    </nav>
+
+    <div class="nav-logo">
+      <span class="logo-mark">L</span>
+      <span class="logo-text">Lorlands</span>
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-auth-btn" id="openAuthBtn"><i class="icon">&#9990;</i> Log in / Sign up</button>
+      <div class="role-toggle">
+        <button class="role-btn active" data-role="guest" id="guestBtn">Guest</button>
+        <button class="role-btn" data-role="admin" id="adminRoleBtn">Admin</button>
+      </div>
+    </div>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">&#9776;</button>
+  </div>
+
+  <div class="navbar-search">
+    <input type="text" id="globalSearch" placeholder="Search by city, area or pin code...">
+    <button id="globalSearchBtn">Search</button>
+  </div>
+</header>
+
+<!-- ===================== HOME PAGE ===================== -->
+<main id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-image-wrap">
+      <div class="hero-image">
+        <p class="hero-image-text">India's most trusted<br>real estate portal</p>
+      </div>
+      <div class="hero-badge">
+        <strong id="statesCovered">0</strong>
+        <span>states covered</span>
+      </div>
+    </div>
+    <div class="hero-text">
+      <p class="hero-eyebrow">Welcome to Lorlands</p>
+      <h1>A simpler way<br>to find your <span>next address</span></h1>
+      <p class="hero-sub">Browse verified listings, compare plots side by side, and talk to owners directly — no middlemen, no clutter.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="browseBtn">Browse properties</button>
+        <button class="btn btn-ghost" id="listBtn">List your property</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <h2>Trusted by people across the country</h2>
+    <div class="trust-cards">
+      <div class="trust-card">
+        <div class="trust-icon">&#128101;</div>
+        <div class="trust-number" data-target="18400">0</div>
+        <div class="trust-label">People have used Lorlands</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">&#127974;</div>
+        <div class="trust-number" data-target="3260">0</div>
+        <div class="trust-label">Dealings completed</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">&#128506;</div>
+        <div class="trust-number" data-target="21">0</div>
+        <div class="trust-label">States listed</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <h2>Recently listed</h2>
+    <div class="property-grid" id="featuredGrid"></div>
+  </section>
+
+  <section class="about-strip" id="about">
+    <div class="about-col">
+      <h3>About us</h3>
+      <p>Lorlands connects property owners with genuine buyers and renters. We keep listings simple, verified, and easy to search — so you can spend less time scrolling and more time deciding.</p>
+    </div>
+    <div class="about-col">
+      <h3>Contact us</h3>
+      <p>Email: hello@lorlands.com<br>Phone: +91 90000 00000<br>Mon - Sat, 9am - 7pm</p>
+    </div>
+    <div class="about-col">
+      <h3>Terms and conditions</h3>
+      <p>By using Lorlands you agree to list only verified, owned properties and to communicate respectfully with buyers and owners. Full terms available on request.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Lorlands. Built simple, kept honest.</p>
+  </footer>
+</main>
+
+<!-- ===================== PROPERTIES PAGE ===================== -->
+<main id="page-properties" class="page">
+  <section class="filters">
+    <h2>Find a property</h2>
+    <div class="filter-grid">
+      <select id="filterState"><option value="">State</option></select>
+      <select id="filterDistrict"><option value="">District</option></select>
+      <select id="filterCity"><option value="">City</option></select>
+      <select id="filterAreaSize"><option value="">Area</option>
+        <option value="small">Under 1000 sqft</option>
+        <option value="medium">1000 - 3000 sqft</option>
+        <option value="large">Above 3000 sqft</option>
+      </select>
+      <input type="text" id="filterPin" placeholder="Pin code" maxlength="6">
+      <button class="btn btn-primary" id="applyFilters">Apply filters</button>
+    </div>
+    <button class="btn btn-text" id="clearFilters">Clear all filters</button>
+  </section>
+
+  <section class="results">
+    <div class="results-head">
+      <span id="resultsCount">0 properties found</span>
+    </div>
+    <div class="property-grid" id="propertyGrid"></div>
+  </section>
+</main>
+
+<!-- ===================== FAVOURITES PAGE ===================== -->
+<main id="page-favourites" class="page">
+  <section class="results">
+    <h2>Your favourite properties</h2>
+    <div class="property-grid" id="favouriteGrid"></div>
+    <p class="empty-msg hidden" id="favEmptyMsg">No favourites yet. Tap the heart on any property to save it here.</p>
+  </section>
+</main>
+
+<!-- ===================== ADMIN PAGE ===================== -->
+<main id="page-admin" class="page">
+  <section class="admin-section">
+    <h2>Admin panel</h2>
+    <p class="admin-sub">Verify property owners before their listing goes live. Check contact details and the ownership certificate carefully.</p>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="pending">Pending verifications</button>
+      <button class="admin-tab" data-tab="addProperty">Add a listing</button>
+    </div>
+
+    <div id="adminTabPending" class="admin-tab-panel active">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Owner</th><th>Contact</th><th>Property</th><th>Certificate</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="pendingTableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="adminTabAddProperty" class="admin-tab-panel">
+      <form id="addPropertyForm" class="stacked-form">
+        <label>Owner full name<input type="text" required placeholder="e.g. Ramesh Nair"></label>
+        <label>Owner email<input type="email" required placeholder="name@email.com"></label>
+        <label>Owner phone<input type="tel" required placeholder="10 digit mobile number"></label>
+        <label>State<input type="text" required placeholder="e.g. Odisha"></label>
+        <label>District<input type="text" required placeholder="e.g. Khordha"></label>
+        <label>City<input type="text" required placeholder="e.g. Bhubaneswar"></label>
+        <label>Pin code<input type="text" required maxlength="6" placeholder="e.g. 751001"></label>
+        <label>Length (feet)<input type="number" required placeholder="e.g. 40"></label>
+        <label>Width (feet)<input type="number" required placeholder="e.g. 30"></label>
+        <label>Price (INR)<input type="number" required placeholder="e.g. 4500000"></label>
+        <label>Ownership certificate<input type="file"></label>
+        <button type="submit" class="btn btn-primary">Submit for verification</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== AUTH MODAL ===================== -->
+<div class="modal-overlay hidden" id="authModal">
+  <div class="modal auth-modal">
+    <button class="modal-close" id="closeAuthBtn">&times;</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-authtab="login">Log in</button>
+      <button class="auth-tab" data-authtab="signup">Sign up</button>
+    </div>
+
+    <form id="loginForm" class="auth-form active">
+      <label>Phone number<input type="tel" placeholder="10 digit mobile number" required></label>
+      <label>Email<input type="email" placeholder="name@email.com" required></label>
+      <div class="otp-row">
+        <input type="text" placeholder="Enter OTP" maxlength="6" id="loginOtpInput">
+        <button type="button" class="btn btn-ghost btn-small" id="sendOtpLoginBtn">Send OTP</button>
+      </div>
+      <button type="submit" class="btn btn-primary full">Log in</button>
+    </form>
+
+    <form id="signupForm" class="auth-form">
+      <label>Full name<input type="text" required></label>
+      <label>Phone number<input type="tel" placeholder="10 digit mobile number" required></label>
+      <label>Email<input type="email" placeholder="name@email.com" required></label>
+      <div class="otp-row">
+        <input type="text" placeholder="Enter OTP" maxlength="6" id="signupOtpInput">
+        <button type="button" class="btn btn-ghost btn-small" id="sendOtpSignupBtn">Send OTP</button>
+      </div>
+      <button type="submit" class="btn btn-primary full">Create account</button>
+    </form>
+
+    <button class="btn btn-text full" id="continueGuestBtn">Continue as guest</button>
+  </div>
+</div>
+
+<!-- ===================== PROPERTY DETAIL MODAL ===================== -->
+<div class="modal-overlay hidden" id="detailModal">
+  <div class="modal detail-modal">
+    <button class="modal-close" id="closeDetailBtn">&times;</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
